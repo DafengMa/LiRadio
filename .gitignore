@@ -1,0 +1,16 @@
+# Gradle / Kotlin 构建缓存
+.gradle/
+.kotlin/
+**/build/
+local.properties
+
+# 本地构建日志
+*.log
+
+# IDE 配置
+.idea/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db

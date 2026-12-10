@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiRadio</string>
+    <string name="notification_channel_name">广播播放控制</string>
+    <string name="notification_channel_desc">显示 LiRadio 的播放、暂停与停止控制</string>
+</resources>

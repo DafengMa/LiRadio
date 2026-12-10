@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LiRadio · UI 预览</title>
+<style>
+  :root{
+    --red:#D32F2F; --red-dark:#B71C1C; --red-soft:#FFE4E1;
+    --bg:#FFF8F6; --ink:#2C1A1A; --muted:#8A6A6A; --line:#EADBD7;
+    --card:#FFFFFF; --page:#F3EFED;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:var(--page);color:var(--ink);min-height:100vh}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 24px 60px;display:grid;grid-template-columns:1fr 420px;gap:44px;align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}.intro{text-align:center}}
+  .logo{font-size:46px;font-weight:900;letter-spacing:2px;color:var(--red);margin:0 0 6px}
+  .tag{color:var(--muted);font-size:15px;margin:0 0 28px}
+  .intro h2{font-size:26px;margin:36px 0 12px}
+  .intro p{line-height:1.85;color:#5c4646;font-size:14px;margin:0 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+  .chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#6b5050}
+  .note{background:#fff5f3;border-left:4px solid var(--red);padding:14px 16px;border-radius:0 10px 10px 0;font-size:13px;line-height:1.8;color:#6b4a4a}
+  .phone{width:390px;height:844px;border-radius:46px;background:#1a1414;padding:10px;box-shadow:0 26px 60px rgba(80,40,40,.22);margin:0 auto;position:relative}
+  .screen{width:100%;height:100%;border-radius:38px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .statusbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12px;color:#6b5050;flex:none}
+  .appbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+  .appbar b{color:var(--red);font-size:21px;letter-spacing:.5px}
+  .appbar .icon{font-size:20px;color:var(--red)}
+  .content{flex:1;overflow-y:auto;padding:14px 16px 30px}
+  .content::-webkit-scrollbar{width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .row{display:flex;align-items:center;gap:10px}
+  .between{justify-content:space-between}
+  .center{justify-content:center}
+  .seg{display:flex;gap:8px;justify-content:center}
+  .seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;color:#6b5050;cursor:pointer}
+  .seg button.on{background:var(--red-soft);border-color:var(--red);color:var(--red-dark);font-weight:700}
+  .station{text-align:center;margin-top:16px;font-size:17px;font-weight:700}
+  .freq{text-align:center;color:var(--red);font-size:52px;font-weight:900;letter-spacing:-1px;line-height:1.15;margin-top:2px}
+  .freq small{font-size:15px;color:var(--muted);font-weight:600;margin-left:6px}
+  input[type=range]{width:100%;accent-color:var(--red);margin:14px 0 4px}
+  .step{font-size:12px;color:var(--muted);min-width:88px;text-align:center}
+  .play{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 34px;font-size:15px;font-weight:700;cursor:pointer}
+  .play:hover{background:var(--red-dark)}
+  .star{border:0;background:none;font-size:28px;color:var(--red);cursor:pointer;line-height:1}
+  .title{font-size:18px;font-weight:800;margin:0 0 12px}
+  .mode{display:flex;gap:7px;flex-wrap:wrap}
+  .mode button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;color:#6b5050;cursor:pointer}
+  .mode button.on{background:var(--red-soft);border-color:var(--red);color:var(--red-dark);font-weight:700}
+  .desc{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+  .pills{display:flex;gap:7px;overflow:hidden;flex-wrap:wrap}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:#6b5050;cursor:pointer;white-space:nowrap}
+  .pill.on{background:var(--red-soft);border-color:var(--red);color:var(--red-dark);font-weight:700}
+  .mini{font-size:12px;color:var(--muted);line-height:1.7}
+  .time{display:flex;gap:8px;margin:10px 0}
+  .time button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;font-size:12px;color:#6b5050;cursor:pointer}
+  .donate{background:var(--red-soft)!important;border-color:#f3c9c5!important}
+  .donate b{color:var(--red-dark)}
+  .splash{position:absolute;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+  .splash.hide{opacity:0;pointer-events:none}
+  .splash h1{font:900 58px/1 Arial,sans-serif;letter-spacing:2px;color:var(--red);margin:0;animation:pop .7s ease-out}
+  .splash p{color:var(--muted);font-size:13px;margin-top:14px}
+  .spinner{width:22px;height:22px;border:2px solid #f1c9c6;border-top-color:var(--red);border-radius:50%;margin-top:44px;animation:spin 1s linear infinite}
+  @keyframes pop{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .replay{position:absolute;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;color:var(--red);cursor:pointer}
+  .mask{position:absolute;inset:0;background:rgba(44,26,26,.45);z-index:25;display:none;align-items:center;justify-content:center}
+  .mask.show{display:flex}
+  .modal{background:#fff;border-radius:20px;width:300px;padding:22px;text-align:center}
+  .modal h3{margin:0;color:var(--red)}
+  .modal img{width:170px;height:170px;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  .modal p{font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0}
+  .modal button{border:0;background:var(--red);color:#fff;border-radius:9px;padding:9px 18px;font-size:13px;cursor:pointer;margin:8px 4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1 class="logo">LiRadio</h1>
+    <p class="tag">调频 · 调幅 · 离线也能听</p>
+    <h2>功能预览</h2>
+    <p>左侧是 LiRadio 在安卓手机上的界面预览。启动封面以红色 LiRadio 字母呈现；进入后可调频 / 调幅、调音量、收藏电台、设置定时开关，并可向作者打赏。</p>
+    <div class="chips">
+      <span> FM / AM 调谐</span><span> 音量控制</span><span> 收藏夹</span>
+      <span> 定时开 / 关</span><span> 微信打赏</span><span> 无网络收听</span>
+    </div>
+    <div class="note">
+      <b>关于"无网络收听"：</b>安卓第三方应用无法直接访问 FM/AM 射频硬件（<code>android.hardware.radio</code> 是系统签名级隐藏 API）。
+      因此 App 提供三种来源：<b>硬件收音</b>（系统签名 / root 设备，真正离线收台）、<b>离线缓存</b>（联网下载一次后飞行模式可听）、<b>网络直播</b>。
+      普通手机请优先使用「离线缓存」模式。9 个预置电台均已内置公开网络流地址，可直接联网收听或下载缓存。
+    </div>
+    <h2>工程交付</h2>
+    <p>完整 Kotlin + Jetpack Compose 源码位于 <code>LiRadio/app/src/main</code>，用 Android Studio 打开 <code>LiRadio/</code> 即可构建 APK。</p>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+      <div class="appbar"><b>LiRadio</b><span class="icon" id="donateTop" style="cursor:pointer">¥</span></div>
+      <div class="content">
+        <div class="card">
+          <div class="seg">
+            <button class="on" id="fmBtn">FM 调频</button>
+            <button id="amBtn">AM 调幅</button>
+          </div>
+          <div class="station" id="stationName">新闻综合</div>
+          <div class="freq"><span id="freqNum">98.6</span><small id="freqUnit">MHz</small></div>
+          <input type="range" id="freqSlider" min="87500" max="108000" step="100" value="98600" />
+          <div class="row center">
+            <button class="pill" id="down">‹</button>
+            <span class="step" id="stepText">步进 100 kHz</span>
+            <button class="pill" id="up">›</button>
+          </div>
+          <div class="row center" style="margin-top:12px">
+            <button class="play" id="playBtn">开始播放</button>
+            <button class="star" id="starBtn">☆</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">音量 <span id="volText">70%</span></div>
+          <input type="range" id="volSlider" min="0" max="100" value="70" />
+        </div>
+
+        <div class="card">
+          <div class="title">收音来源</div>
+          <div class="mode">
+            <button class="on">硬件收音（需系统权限）</button>
+            <button>离线缓存</button>
+            <button>网络直播</button>
+          </div>
+          <div class="desc" id="modeDesc">直接驱动手机 FM/AM 射频芯片，完全不依赖网络。需要系统签名权限或已 root 的设备。</div>
+        </div>
+
+        <div class="card">
+          <div class="title">我的收藏</div>
+          <div class="pills" id="favs">
+            <button class="pill on">音乐之声 90.0</button>
+            <button class="pill">交通之声 101.7</button>
+            <button class="pill">经济广播 720</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between"><div class="title" style="margin:0">预置电台</div><span class="mini" style="color:var(--red)">＋ 自定义</span></div>
+          <div class="pills" style="margin-top:12px">
+            <button class="pill">音乐之声 90.0</button><button class="pill">都市生活 94.1</button>
+            <button class="pill on">新闻综合 98.6</button><button class="pill">交通之声 101.7</button>
+            <button class="pill">城市音乐 103.5</button>
+          </div>
+          <div class="pills" style="margin-top:8px">
+            <button class="pill">新闻广播 540</button><button class="pill">经济广播 720</button><button class="pill">文艺广播 900</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between"><div class="title" style="margin:0">定时播放 / 停止</div><input type="checkbox" id="timerOn" checked /></div>
+          <div class="mini" style="margin-top:8px">开始 07:00 · 停止 23:00</div>
+          <div class="time"><button>设置开始时间</button><button>设置停止时间</button></div>
+          <div class="row"><input type="checkbox" id="repeatOn" /> <span class="mini">每天重复</span></div>
+        </div>
+
+        <div class="card donate" id="donateCard">
+          <div class="row"><span style="font-size:22px;color:var(--red)">¥</span><div><b>打赏作者</b><div class="mini">点击支持作者</div></div><span style="margin-left:auto;color:var(--red);font-size:22px">›</span></div>
+        </div>
+      </div>
+
+      <div class="splash" id="splash">
+        <h1>LiRadio</h1>
+        <p>调频 · 调幅 · 离线也能听</p>
+        <div class="spinner"></div>
+      </div>
+
+      <div class="mask" id="mask">
+        <div class="modal">
+          <h3>打赏作者</h3>
+          <img src="qrcode.png" alt="作者微信二维码" />
+          <p>用微信扫一扫二维码添加作者，转账即可打赏</p>
+          <button>关闭</button><button>打开微信</button>
+        </div>
+      </div>
+    </div>
+    <button class="replay" id="replay">重播封面</button>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const splash = $('splash');
+  function playSplash(){
+    splash.classList.remove('hide');
+    setTimeout(() => splash.classList.add('hide'), 1800);
+  }
+  setTimeout(() => splash.classList.add('hide'), 1800);
+  $('replay').onclick = playSplash;
+
+  const presets = {
+    FM: [['音乐之声',90000],['都市生活',94100],['新闻综合',98600],['交通之声',101700],['城市音乐',103500]],
+    AM: [['新闻广播',540],['经济广播',720],['文艺广播',900],['交通广播',1170]]
+  };
+  let band = 'FM';
+  function render(){
+    const slider = $('freqSlider');
+    if(band === 'FM'){
+      slider.min=87500; slider.max=108000; slider.step=100;
+    } else {
+      slider.min=531; slider.max=1602; slider.step=9;
+    }
+    const v = +slider.value;
+    $('freqNum').textContent = band === 'FM' ? (v/1000).toFixed(1) : v;
+    $('freqUnit').textContent = band === 'FM' ? 'MHz' : 'kHz';
+    $('stepText').textContent = '步进 ' + (band === 'FM' ? 100 : 9) + ' kHz';
+    const hit = presets[band].find(p => Math.abs(p[1]-v) < (band==='FM'?50:5));
+    $('stationName').textContent = hit ? hit[0] : '自定义频率';
+    $('fmBtn').classList.toggle('on', band==='FM');
+    $('amBtn').classList.toggle('on', band==='AM');
+  }
+  $('fmBtn').onclick = () => { band='FM'; $('freqSlider').value=98600; render(); };
+  $('amBtn').onclick = () => { band='AM'; $('freqSlider').value=900; render(); };
+  $('freqSlider').oninput = render;
+  $('up').onclick = () => { $('freqSlider').stepUp(); render(); };
+  $('down').onclick = () => { $('freqSlider').stepDown(); render(); };
+  $('volSlider').oninput = () => $('volText').textContent = $('volSlider').value + '%';
+  let playing = false;
+  $('playBtn').onclick = () => { playing=!playing; $('playBtn').textContent = playing ? '停止播放' : '开始播放'; };
+  let fav = false;
+  $('starBtn').onclick = () => { fav=!fav; $('starBtn').textContent = fav ? '★' : '☆'; };
+  $('donateTop').onclick = $('donateCard').onclick = () => $('mask').classList.add('show');
+  $('mask').onclick = (e) => { if(e.target === $('mask')) $('mask').classList.remove('show'); };
+  document.querySelectorAll('.mode button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.mode button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    $('modeDesc').textContent = {
+      '硬件收音（需系统权限）':'直接驱动手机 FM/AM 射频芯片，完全不依赖网络。需要系统签名权限或已 root 的设备。',
+      '离线缓存':'播放提前下载好的电台音频，飞行模式下也能听。需先联网缓存一次。',
+      '网络直播':'实时播放网络电台流，音质稳定但必须联网。'
+    }[b.textContent];
+  });
+  render();
+</script>
+</body>
+</html>
