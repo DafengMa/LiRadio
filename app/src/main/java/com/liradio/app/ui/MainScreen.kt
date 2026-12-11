@@ -8,7 +8,6 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings as AndroidSettings
 import android.widget.Toast
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,11 +25,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -98,7 +95,6 @@ fun MainScreen(repository: StationRepository, scheduler: TimerScheduler) {
     val customStations by repository.customStationsFlow.collectAsState(initial = emptyList())
     val engine by RadioEngine.state.collectAsState()
 
-    var showDonation by remember { mutableStateOf(false) }
     var showAddStation by remember { mutableStateOf(false) }
     var downloadProgress by remember { mutableStateOf<Int?>(null) }
 
@@ -216,15 +212,6 @@ fun MainScreen(repository: StationRepository, scheduler: TimerScheduler) {
                         )
                     }
                 },
-                actions = {
-                    IconButton(onClick = { showDonation = true }) {
-                        Icon(
-                            Icons.Default.AttachMoney,
-                            contentDescription = "打赏作者",
-                            tint = LiRadioRed
-                        )
-                    }
-                }
             )
         }
     ) { padding ->
@@ -584,43 +571,10 @@ fun MainScreen(repository: StationRepository, scheduler: TimerScheduler) {
                     }
                 }
 
-                // ---------- 打赏 ----------
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { showDonation = true },
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
-                    )
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(18.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Default.Favorite,
-                            contentDescription = null,
-                            tint = LiRadioRed,
-                            modifier = Modifier.size(26.dp)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text("打赏作者", color = LiRadioRed, fontWeight = FontWeight.Bold)
-                            Text("点击支持作者", fontSize = 12.sp)
-                        }
-                        Spacer(Modifier.weight(1f))
-                        Text("›", fontSize = 26.sp, color = LiRadioRed)
-                    }
-                }
-
                 Spacer(Modifier.height(20.dp))
             }
         }
     }
-
-    if (showDonation) DonationDialog { showDonation = false }
 
     if (showAddStation) {
         AddStationDialog(

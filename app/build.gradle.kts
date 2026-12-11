@@ -48,7 +48,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.6")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
-    implementation("com.google.zxing:core:3.5.3")
 
     // 专业播放引擎：低延迟起播、网络流自动重试、断流重连、音频焦点管理
     implementation("androidx.media3:media3-exoplayer:1.5.1")

@@ -31,7 +31,7 @@
 
 - 频率/音量滑杆、收藏、定时等状态改为内存态即时生效，磁盘写入做 200ms 合并；拖动滑杆不再逐帧写盘，也不再做文件存在性检查。
 - 通知栏只在播放状态或电台真正变化时刷新，避免连续调频时反复重建通知。
-- 系统音量按整数量化去重下发；打赏二维码改在后台线程生成；启动封面从 1.7 秒缩短到 0.65 秒。
+- 系统音量按整数量化去重下发；启动封面从 1.7 秒缩短到 0.65 秒。
 
 **后台占用清理**
 
@@ -66,7 +66,6 @@
 | 调频 / 调幅 + 音量 | `ui/MainScreen.kt` 的频段切换、频率滑杆、步进按钮、音量滑杆；`model/BandSpec.kt` 定义中国 FM 87.5–108MHz / AM 531–1602kHz 频段 |
 | 收藏电台 | `data/StationRepository.kt` 使用 DataStore 持久化，`ui/MainScreen.kt` 星标与收藏列表 |
 | 自定义播放 / 停止时间 | `timer/TimerScheduler.kt`（AlarmManager）、`receiver/TimerReceiver.kt`、`receiver/BootReceiver.kt` |
-| 打赏作者 | `ui/DonationDialog.kt`：弹窗内只显示二维码（微信号已编码在二维码中），另有一键打开微信；界面任何位置均不显示号码 |
 | 名称 LiRadio | `AndroidManifest.xml` 的 `android:label`、`strings.xml` |
 | 红色 LiRadio 字母封面 | `ui/SplashScreen.kt`、`tools/generate_icons.py` 生成的各密度 mipmap 图标、`preview/liradio-cover.jpg` |
 
@@ -105,8 +104,7 @@ LiRadio/
 │   ├── timer/       定时闹钟
 │   ├── receiver/    定时与开机广播
 │   ├── service/     前台播放服务与通知栏控制
-│   ├── ui/          封面、主界面、打赏弹窗、主题
-│   └── util/        ZXing 二维码生成
+│   └── ui/          封面、主界面、主题
 ├── app/src/main/res/mipmap-*/   红色 LiRadio 图标
 ├── tools/generate_icons.py      图标与封面生成脚本
 └── preview/index.html           可在浏览器直接打开的 UI 预览

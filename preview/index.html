@@ -55,8 +55,6 @@
   .mini{font-size:12px;color:var(--muted);line-height:1.7}
   .time{display:flex;gap:8px;margin:10px 0}
   .time button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;font-size:12px;color:#6b5050;cursor:pointer}
-  .donate{background:var(--red-soft)!important;border-color:#f3c9c5!important}
-  .donate b{color:var(--red-dark)}
   .splash{position:absolute;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
   .splash.hide{opacity:0;pointer-events:none}
   .splash h1{font:900 58px/1 Arial,sans-serif;letter-spacing:2px;color:var(--red);margin:0;animation:pop .7s ease-out}
@@ -65,13 +63,6 @@
   @keyframes pop{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
   @keyframes spin{to{transform:rotate(360deg)}}
   .replay{position:absolute;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;color:var(--red);cursor:pointer}
-  .mask{position:absolute;inset:0;background:rgba(44,26,26,.45);z-index:25;display:none;align-items:center;justify-content:center}
-  .mask.show{display:flex}
-  .modal{background:#fff;border-radius:20px;width:300px;padding:22px;text-align:center}
-  .modal h3{margin:0;color:var(--red)}
-  .modal img{width:170px;height:170px;margin:14px 0;border:1px solid var(--line);border-radius:10px}
-  .modal p{font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0}
-  .modal button{border:0;background:var(--red);color:#fff;border-radius:9px;padding:9px 18px;font-size:13px;cursor:pointer;margin:8px 4px 0}
 </style>
 </head>
 <body>
@@ -80,10 +71,10 @@
     <h1 class="logo">LiRadio</h1>
     <p class="tag">调频 · 调幅 · 离线也能听</p>
     <h2>功能预览</h2>
-    <p>左侧是 LiRadio 在安卓手机上的界面预览。启动封面以红色 LiRadio 字母呈现；进入后可调频 / 调幅、调音量、收藏电台、设置定时开关，并可向作者打赏。</p>
+    <p>左侧是 LiRadio 在安卓手机上的界面预览。启动封面以红色 LiRadio 字母呈现；进入后可调频 / 调幅、调音量、收藏电台、设置定时开关。</p>
     <div class="chips">
       <span> FM / AM 调谐</span><span> 音量控制</span><span> 收藏夹</span>
-      <span> 定时开 / 关</span><span> 微信打赏</span><span> 无网络收听</span>
+      <span> 定时开 / 关</span><span> 无网络收听</span>
     </div>
     <div class="note">
       <b>关于"无网络收听"：</b>安卓第三方应用无法直接访问 FM/AM 射频硬件（<code>android.hardware.radio</code> 是系统签名级隐藏 API）。
@@ -97,7 +88,7 @@
   <div class="phone">
     <div class="screen">
       <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
-      <div class="appbar"><b>LiRadio</b><span class="icon" id="donateTop" style="cursor:pointer">¥</span></div>
+      <div class="appbar"><b>LiRadio</b></div>
       <div class="content">
         <div class="card">
           <div class="seg">
@@ -161,9 +152,6 @@
           <div class="row"><input type="checkbox" id="repeatOn" /> <span class="mini">每天重复</span></div>
         </div>
 
-        <div class="card donate" id="donateCard">
-          <div class="row"><span style="font-size:22px;color:var(--red)">¥</span><div><b>打赏作者</b><div class="mini">点击支持作者</div></div><span style="margin-left:auto;color:var(--red);font-size:22px">›</span></div>
-        </div>
       </div>
 
       <div class="splash" id="splash">
@@ -172,14 +160,6 @@
         <div class="spinner"></div>
       </div>
 
-      <div class="mask" id="mask">
-        <div class="modal">
-          <h3>打赏作者</h3>
-          <img src="qrcode.png" alt="作者微信二维码" />
-          <p>用微信扫一扫二维码添加作者，转账即可打赏</p>
-          <button>关闭</button><button>打开微信</button>
-        </div>
-      </div>
     </div>
     <button class="replay" id="replay">重播封面</button>
   </div>
@@ -226,8 +206,6 @@
   $('playBtn').onclick = () => { playing=!playing; $('playBtn').textContent = playing ? '停止播放' : '开始播放'; };
   let fav = false;
   $('starBtn').onclick = () => { fav=!fav; $('starBtn').textContent = fav ? '★' : '☆'; };
-  $('donateTop').onclick = $('donateCard').onclick = () => $('mask').classList.add('show');
-  $('mask').onclick = (e) => { if(e.target === $('mask')) $('mask').classList.remove('show'); };
   document.querySelectorAll('.mode button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.mode button').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
